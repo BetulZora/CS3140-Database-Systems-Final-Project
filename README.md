@@ -8,3 +8,6 @@ When you do this, you will have a database called backyardia (Backyard Iowa), in
 
 ## Populating with random data:
 What's left is the random parts of the data. Run the script on populate_random.py to generate reasonable data. These are intended to be random but will produce data that meet the requirements. 
+
+## Phase two query requirements:
+Please find in the file called phasetwo.sql the queries commented with the assignment requirement the query addresses and the question it answers about the database.
