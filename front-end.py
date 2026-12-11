@@ -246,7 +246,7 @@ def acton(c,db):
     elif c == "4":
         asktypeandprintmostpopular(db)
     else:
-        "ERROR: There was a problem with your choice."
+        print("ERROR: There was a problem with your choice.")
         
 
 def presentmenu():
@@ -275,7 +275,7 @@ def main():
         options = "m1234q"
         c = input("press enter to select: ").lower().strip()
         if (len(c)!=1):
-            "ERROR: There was a problem with your choice."
+            print("ERROR: There was a problem with your choice.")
             continue
         
         if c in options:
@@ -283,7 +283,7 @@ def main():
                 break
             acton(c,db)
         else:
-            "ERROR: Please choose from the available options!"
+            print("ERROR: Please choose from the available options!")
             
     print("****************************************************************")
     print("Have a nice day!")
