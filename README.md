@@ -12,7 +12,7 @@ What's left is the random parts of the data. Run the script on populate_random.p
 ## Phase two query requirements:
 Please find in the file called phasetwo.sql the queries commented with the assignment requirement the query addresses and the question it answers about the database.
 
-## Simple python frontend
+## Simple python frontend:
 The file called front-end.py is the python based front end for interacting on the terminal. It presents a menu to the customer. 
 When you choose to order at any stage, it will ask you if you are a customer. 
 If you wish, it will guide you in creating a customer.
