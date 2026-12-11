@@ -16,3 +16,6 @@ Please find in the file called phasetwo.sql the queries commented with the assig
 The file called front-end.py is the python based front end for interacting on the terminal. It presents a menu to the customer. 
 When you choose to order at any stage, it will ask you if you are a customer. 
 If you wish, it will guide you in creating a customer.
+
+## Mock data
+I uploaded a dump of my mock database.
