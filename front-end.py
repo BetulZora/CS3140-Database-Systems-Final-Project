@@ -8,7 +8,7 @@ from datetime import date, timedelta
 
 
 def askforprofileandorder(db,oderingplant=None):
-    print("hello askforprofileandorder")
+    #print("hello askforprofileandorder")
     y = input("Are you already a customer? [y/n] ").strip().lower()
     if y not in "yn":
         print("There was a problem :: Starting over")
@@ -24,7 +24,12 @@ def askforprofileandorder(db,oderingplant=None):
             phone = input("Please enter your phone number in xxxxxxxxxx format: ")
             query = f"SELECT people_idpeople from customer join people on people_idpeople = idpeople where firstName = %s and lastName = %s and phone_number = %s"
             cursor.execute(query, (firstName,lastName,phone))
-            customerid = cursor.fetchone()[0]
+            try:
+                customerid = cursor.fetchone()[0]
+            except:
+                cursor.close()
+                print("Something went wrong getting your id, please try again")
+                return
     
     elif y == "n":
         print("LETS CREATE AN ACCOUNT")
@@ -62,10 +67,13 @@ def askforprofileandorder(db,oderingplant=None):
         cursor.execute(query)
         customerorderid = cursor.fetchone()[0]
         print("Your order id is "+ str(customerorderid))
+    else:
+        customerorderid = all[0][0]
+        print("Your order id is "+ str(customerorderid))
     
     # So now we know the customer has a valid orderid
     if oderingplant: # This is None if the customer has not yet specified it, is not None if they have and we already have an order
-        print("hi")
+        print("We will use the plant you saw previously.")
     else: #This is the block executed when the customer doesn't know what to order.
         oderingplant = input("Please enter the id of the plant you wish to order, or  type E and enter to browse").strip().lower()
         if oderingplant == 'e':
@@ -77,8 +85,8 @@ def askforprofileandorder(db,oderingplant=None):
     cursor.execute(fromq)
     allforms = cursor.fetchall()
     for form in allforms:
-        statement = f"For %s enter %s"
-        print(f"For %s enter %s", form[1], form[0])
+        statement = "For "+ str(form[1]) + " enter " + str(form[0])
+        print(statement)
     formselected = input("Choose one of the above and press enter: ").strip()
     
     orderaplant =f"INSERT INTO order_has_plant (order_idorder, plant_idplant, order_has_plant_form_idorder_has_plant_form) value (%s,%s,%s)"
